@@ -16,3 +16,16 @@ Ein kleines Hilfstool, um Bilder direkt im Browser mit einem sichtbaren Wasserze
 - `index.html` – Struktur/Formular
 - `style.css` – Layout und Styling
 - `script.js` – Bildverarbeitung über `<canvas>`
+
+---
+
+# Wichtelstube (`wichteln/`)
+
+Geheimes Familienwichteln für Heiligabend – ohne Server, ohne Anmeldung.
+
+1. `wichteln/index.html` öffnen (über einen Webserver oder GitHub Pages; `crypto.subtle` braucht HTTPS oder `localhost`).
+2. **Runde erstellen**: Namen eingeben (2–40), optional Rundenname und Budget → „Lose vorbereiten“.
+3. Den **Familienlink** in die Gruppe teilen und jeder Person ihren **Loscode** einzeln schicken.
+4. **Los ziehen**: Link öffnen, Code eingeben → man sieht nur, wen man selbst beschenkt.
+
+Die Zuordnung ist ein einziger Kreis (niemand zieht sich selbst, keine Pärchen ab 3 Personen). Jedes Los ist mit dem jeweiligen Code verschlüsselt (PBKDF2 + AES-GCM) und steckt im `#`-Teil des Links, der nie an einen Server geht. Hinweis: Wer die Runde erstellt, sieht alle Codes und könnte sie theoretisch ausprobieren.

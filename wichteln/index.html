@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Geheimes Familienwichteln für Heiligabend. Ein Los, ein Geschenk.">
+<title>Wichtelstube · Familienwichteln</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><span aria-hidden="true">✦</span> <span id="brand-name">Wichtelstube</span></span>
+  <span class="date" id="top-date">24. Dezember</span>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="hero-copy">
+    <p class="eyebrow">✧ &nbsp; FAMILIENWICHTELN &nbsp; ✧</p>
+    <h1 id="title">Ein Los.<br><em>Ein Geschenk.</em></h1>
+    <p>Wer freut sich dieses Jahr über dein Geschenk?<br class="desktop"> Schau in dein geheimes Wichtellos!</p>
+    <a class="hero-link" href="#wichteln">Zur Auslosung <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 240 200" class="gift">
+      <rect x="40" y="80" width="160" height="110" rx="6" class="gift-box"/>
+      <rect x="30" y="62" width="180" height="30" rx="6" class="gift-lid"/>
+      <rect x="110" y="62" width="20" height="128" class="gift-ribbon"/>
+      <path d="M120 62 C 90 20, 60 40, 82 60 Z M120 62 C 150 20, 180 40, 158 60 Z" class="gift-bow"/>
+      <circle cx="120" cy="60" r="8" class="gift-ribbon"/>
+      <text x="20" y="40" class="spark">✦</text><text x="200" y="30" class="spark">✧</text><text x="210" y="120" class="spark">✦</text>
+    </svg>
+  </div>
+</section>
+
+<section class="rules" aria-label="Unsere Wichtelregeln">
+  <div><span class="rule-icon" aria-hidden="true">✧</span><span><strong>Heiligabend</strong><small id="rule-date">Am 24. Dezember</small></span></div>
+  <div><span class="rule-icon" aria-hidden="true">€</span><span><strong id="rule-budget">15 € pro Geschenk</strong><small>Ein Geschenk pro Person</small></span></div>
+  <div><span class="rule-icon" aria-hidden="true">❦</span><span><strong>Verpackung mit Schabernack</strong><small>Eine Fake-Verpackung ist erlaubt!</small></span></div>
+</section>
+
+<section id="wichteln" class="work" aria-labelledby="work-title">
+  <div class="work-intro">
+    <p class="eyebrow">✦ &nbsp; DIE AUSLOSUNG</p>
+    <h2 id="work-title">Wer ist dein Wichtel?</h2>
+    <p>Dieses Jahr schenken wir uns zu Heiligabend nur unser Wichtelgeschenk. Für wen es ist, bleibt bis dahin dein Geheimnis.</p>
+  </div>
+
+  <div class="card">
+    <nav aria-label="Wichtelfunktionen">
+      <button type="button" id="draw-tab" aria-controls="draw-panel" aria-pressed="true">Los ziehen</button>
+      <button type="button" id="setup-tab" aria-controls="setup-panel" aria-pressed="false">Runde erstellen</button>
+    </nav>
+
+    <div id="draw-panel">
+      <form id="draw">
+        <label for="code">Dein persönlicher Loscode</label>
+        <p id="code-hint" class="hint">Öffne den Familienlink und gib den Code ein, den du bekommen hast.</p>
+        <input id="code" maxlength="300" autocomplete="off" spellcheck="false" placeholder="Loscode eingeben" aria-describedby="code-hint" required>
+        <button class="action" type="submit">✦ &nbsp; Mein Los öffnen</button>
+      </form>
+      <div id="result" class="result" hidden>
+        <p>Du beschenkst an Heiligabend</p>
+        <h3 id="recipient"></h3>
+        <button type="button" id="hide" class="text-button">Los wieder verbergen</button>
+      </div>
+      <p id="draw-message" class="message" role="status"></p>
+    </div>
+
+    <div id="setup-panel" hidden>
+      <form id="setup">
+        <label for="names">Wer wichtelt mit?</label>
+        <p class="hint" id="names-hint">Schreib pro Zeile einen Namen auf. Bei gleichen Vornamen helfen Spitznamen. Es können 2 bis 40 Personen mitmachen.</p>
+        <textarea id="names" rows="5" maxlength="3000" placeholder="Ein Name pro Zeile" aria-describedby="names-hint" required></textarea>
+        <div class="row">
+          <label>Name der Runde<input id="round-name" maxlength="60" placeholder="Wichtelstube"></label>
+          <label>Budget in €<input id="budget" type="number" min="1" max="999" value="15"></label>
+        </div>
+        <button class="action" type="submit">✦ &nbsp; Lose vorbereiten</button>
+      </form>
+      <div id="sharing" hidden>
+        <h3>Die Lose sind bereit!</h3>
+        <p class="hint">Teile den Familienlink in der Gruppe und schick jeder Person ihren Code einzeln. Kopiere die Daten vor dem Schließen der Seite – die Codes werden nirgends gespeichert.</p>
+        <button type="button" class="action" id="copy-link">Familienlink kopieren</button>
+        <input id="family-link" readonly aria-label="Familienlink">
+        <ul id="tickets"></ul>
+        <button type="button" class="text-button" id="copy-all">Alle Codes als Text kopieren</button>
+      </div>
+      <p id="setup-message" class="message" role="status"></p>
+    </div>
+
+    <section id="roster" hidden aria-labelledby="roster-title">
+      <h3 id="roster-title">Diese Namen wichteln mit</h3>
+      <ul id="roster-names"></ul>
+    </section>
+  </div>
+</section>
+</main>
+
+<footer><span aria-hidden="true">✧</span> Frohes Wichteln! <span aria-hidden="true">✧</span></footer>
+</body>
+</html>
