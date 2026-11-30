@@ -120,8 +120,7 @@
     if (round.title) {
       $("brand-name").textContent = round.title;
       document.title = round.title + " · Familienwichteln";
-    }
-    if (round.b) $("rule-budget").textContent = round.b + " € pro Geschenk";
+    }    if (round.b) $("rule-budget").textContent = round.b + " € pro Geschenk";
     const list = $("roster-names");
     list.replaceChildren(...round.n.map((name) => Object.assign(document.createElement("li"), { textContent: name })));
     $("roster").hidden = false;
@@ -223,7 +222,7 @@
         btn.type = "button";
         btn.textContent = "Kopieren";
         btn.addEventListener("click", () =>
-          copy(`Hallo ${name}! Dein Wichtel-Loscode: ${code}\nHier ziehst du dein Los: ${link}`, btn));
+          copy(`Hallo ${name}! 🎁\n\nDein persönlicher Loscode fürs Wichteln an Heiligabend: ${code}\n\nHier ziehst du dein Los:\n${link}\n\nPsst, nicht weitersagen! ✨`, btn));
         li.append(label, btn);
         return li;
       })
@@ -248,6 +247,25 @@
     }
   }
 
+  function invitation() {
+    const round = readRound() || {};
+    const title = round.title || "Olivias Wichtelstube";
+    const budget = round.b || 15;
+    return `🎄 Willkommen in ${title}!
+
+Ihr Lieben,
+
+die Lose fürs Wichteln an Heiligabend liegen bereit! Öffnet die Wichtelstube und zieht euer Los mit eurem persönlichen Code. Dann erfahrt ihr, wen ihr beschenkt. Psst, das bleibt bis zur Bescherung geheim!
+
+👉 Hier geht’s zur Wichtelstube
+${$("family-link").value}
+
+Das Wichtelbudget beträgt ${budget} €. Wenn ihr beim Auspacken für ein bisschen Verwirrung sorgen möchtet, verpackt euer Geschenk in mehreren Lagen und schreibt auf jede einen anderen Namen. Außen steht zum Beispiel „Für Mia“, darunter „Für Max“. Erst auf der innersten Lage steht der Name der Person, die ihr gezogen habt. 🎁
+
+Viel Spaß beim Losziehen, Einpacken und Wichteln! ✨`;
+  }
+
+  $("copy-invite").addEventListener("click", (e) => copy(invitation(), e.currentTarget));
   $("copy-link").addEventListener("click", (e) => copy($("family-link").value, e.currentTarget));
   $("copy-all").addEventListener("click", (e) =>
     copy(
